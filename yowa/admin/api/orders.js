@@ -81,10 +81,17 @@ const str = v => (typeof v === 'string' ? v : v == null ? '' : String(v));
 // have; this table holds the order itself, so a sale is never lost to a wrong
 // key, a changed mode, or a payment that stopped half way.
 const ORDERS_TABLE = 'yowa_orders';
-// The moment the shop gained the credential it needs to write to yowa_orders.
-// Checkouts before this could not be recorded however healthy the setup is, so
-// flagging them would leave a warning up that no action can ever clear.
-const RECORDING_SINCE = Date.parse('2026-10-23T09:36:02Z');
+// The moment the shop started writing to the Supabase project it writes to NOW.
+// Checkouts before this cannot appear in it however healthy the setup is, so
+// counting them would leave a warning up that no action can ever clear.
+//
+// MOVE THIS whenever the shop is pointed at a different Supabase project, not
+// only when a key is added. It was last moved on 8 December 2026, when the shop
+// switched projects: the previous anchor was the day the old project got its
+// key, and against a new and empty table that made every sale since October read
+// as refused, under a note telling the reader to go and check a key that was
+// perfectly fine. A warning that cannot be cleared is one nobody reads.
+const RECORDING_SINCE = Date.parse('2026-12-08T18:09:00Z');
 async function fetchSaved() {
   const url = process.env.SUPABASE_URL, key = supabaseKey();
   if (!url || !key) return null;
@@ -164,8 +171,9 @@ export default async function handler(req, res) {
     // The shop writes every checkout to our own table before the buyer even
     // reaches Paystack. That write failing is silent by nature — a shop with no
     // sales and a shop whose rows are being refused look identical — so compare
-    // the two sources here and say so out loud. Only transactions from opening
-    // day on are counted: anything older predates the table.
+    // the two sources here and say so out loud. Only transactions from
+    // RECORDING_SINCE on are counted: anything older belongs to a table this
+    // project no longer writes to.
     const savedRefs = new Set((saved || []).map(r => str(r.reference)).filter(Boolean));
     const recent = fromPaystack.filter(o => o.paidAt && Date.parse(o.paidAt) >= RECORDING_SINCE);
     const missing = recent.filter(o => !savedRefs.has(o.reference)).length;
