@@ -73,6 +73,31 @@ the Paystack return — now points at the Vercel domain only.
 To put a custom domain back: fix it at the registrar first, confirm it resolves,
 then attach it in Vercel and change `RETURN_TO` in `api/checkout.js`. Not before.
 
+## Supabase
+
+The schema lives in `yowa/supabase/schema.sql` — all three tables in one file,
+safe to run twice. Paste it into the Supabase SQL editor of whichever project
+the shop is pointed at; moving to a new project is that one paste.
+
+- `yowa_orders` — written at checkout, patched when Paystack confirms. `reference`
+  is the primary key because payments are matched back by it.
+- `deliveries` — one row per order marked delivered. Paystack metadata is frozen
+  once a payment starts, so the delivered flag cannot live there.
+- `waitlist` — sign-ups. `email` is unique, and the endpoint treats the duplicate
+  error as success, so signing up twice is quietly fine.
+
+RLS is on for all three. `yowa_orders` and `deliveries` have **no policy at all**,
+which is the point: they hold buyers' names, phones and addresses, the publishable
+key is printed in the page source, and RLS is the only thing between that key and
+the customer list. Only the secret key — Vercel only, never the page — reaches
+them. `waitlist` has one insert-only policy for anon, because the sign-up form
+posts from the browser; there is no select policy, so the list cannot be read back
+out with a key lifted from the page.
+
+Three env vars, on both the `yowa` and `yowa-admin` Vercel projects:
+`SUPABASE_URL`, `SUPABASE_SERVICE_KEY` (the secret key), `SUPABASE_ANON_KEY`
+(the publishable one).
+
 ## Search engines and assistants
 - `robots.txt` opens everything but `/api/`, and answers twenty crawlers by
   name — the assistant ones included, because being quoted and priced by them
