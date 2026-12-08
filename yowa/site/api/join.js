@@ -1,7 +1,7 @@
 // Vercel serverless function: adds a sign-up to the Supabase `waitlist` table.
 // Keeps the Supabase key on the server instead of in the page source.
 // Required env vars (Vercel → Project → Settings → Environment Variables):
-//   SUPABASE_URL        e.g. https://emclkprkvzrbqmwbbwqu.supabase.co
+//   SUPABASE_URL        the project's base URL, e.g. https://<ref>.supabase.co
 //   SUPABASE_ANON_KEY   the project's anon key (the table only allows inserts for anon)
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
