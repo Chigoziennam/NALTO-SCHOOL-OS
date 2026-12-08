@@ -5,10 +5,12 @@
 // Keep PRICES in step with the catalogue in index.html.
 
 const PRICES = {
+  'camp-cap': 26000, 'beanie': 16000,
   'liberty-raglan': 40000, 'ringer-tee': 22000, 'yowa-long-sleeve': 23500, 'bybd-tee': 30000, 'logo-tee': 30000,
   'joggers': 35000, 'jorts': 30000, 'skull-cap': 18000, 'cap-042': 45000
 };
 const NAMES = {
+  'camp-cap': 'Camp Cap', 'beanie': 'Beanie',
   'liberty-raglan': 'Liberty Raglan', 'ringer-tee': 'Ringer Tee', 'yowa-long-sleeve': 'YOWA Long Sleeve', 'bybd-tee': 'Be Different Tee',
   'logo-tee': 'YOWA Logo Tee', 'joggers': 'Joggers', 'jorts': 'Jorts', 'skull-cap': 'Skull Cap', 'cap-042': '042 Cap'
 };
