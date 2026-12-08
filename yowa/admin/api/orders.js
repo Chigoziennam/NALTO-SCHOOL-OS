@@ -91,7 +91,13 @@ const ORDERS_TABLE = 'yowa_orders';
 // key, and against a new and empty table that made every sale since October read
 // as refused, under a note telling the reader to go and check a key that was
 // perfectly fine. A warning that cannot be cleared is one nobody reads.
-const RECORDING_SINCE = Date.parse('2026-12-08T18:09:00Z');
+//
+// It sits at 18:11 rather than the switch itself because the two checkouts that
+// proved the switch worked are in Paystack at 18:09 and 18:10 and have no row
+// here: the first ran before the new build was serving so its row went to the
+// old project, and the second's row was deleted as test data. Counting them
+// would have left this note up for good over traffic that was never a sale.
+const RECORDING_SINCE = Date.parse('2026-12-08T18:11:00Z');
 async function fetchSaved() {
   const url = process.env.SUPABASE_URL, key = supabaseKey();
   if (!url || !key) return null;
