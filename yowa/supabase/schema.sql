@@ -100,6 +100,31 @@ create policy waitlist_anon_insert
     and email like '%@%.%'
   );
 
+-- ─────────────────────────────────────────────────────────────────────────────
+-- Grants
+--
+-- RLS decides which ROWS a role may touch. It says nothing about whether the
+-- role may touch the table at all — that is a grant, and without one every
+-- request comes back 42501 insufficient_privilege no matter how the policies
+-- read. Creating these tables through the Management API runs as postgres, which
+-- does not hand the PostgREST roles anything, so the grants have to be explicit.
+grant usage on schema public to anon, authenticated, service_role;
+
+-- service_role is the secret key: Vercel-side only, bypasses RLS, and is what
+-- every server function uses to read and write.
+grant all privileges on table public.yowa_orders to service_role;
+grant all privileges on table public.deliveries  to service_role;
+grant all privileges on table public.waitlist    to service_role;
+
+-- anon is the publishable key, the one printed in the page. It may add a
+-- sign-up and nothing else: no select on any of the three, no reach into
+-- yowa_orders or deliveries at all. The insert policy above still has to pass.
+grant insert on table public.waitlist to anon;
+
+-- waitlist.id is a bigserial, so inserting also needs the sequence. Easy to
+-- miss, and missing it fails every sign-up with a privilege error on the id.
+grant usage, select on sequence public.waitlist_id_seq to anon, service_role;
+
 -- PostgREST caches the schema; Supabase usually reloads it on DDL, but say so
 -- explicitly or the first request after this can still 404 on a fresh table.
 notify pgrst, 'reload schema';
