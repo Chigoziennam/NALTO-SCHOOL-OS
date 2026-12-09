@@ -103,77 +103,77 @@
           "@type": "ListItem",
           "position": 1,
           "item": {
-            "@id": "https://yowabybd.vercel.app/#product-camp-cap"
+            "@id": "https://yowabybd.vercel.app/#product-cap-042"
           }
         },
         {
           "@type": "ListItem",
           "position": 2,
           "item": {
-            "@id": "https://yowabybd.vercel.app/#product-beanie"
+            "@id": "https://yowabybd.vercel.app/#product-camp-cap"
           }
         },
         {
           "@type": "ListItem",
           "position": 3,
           "item": {
-            "@id": "https://yowabybd.vercel.app/#product-liberty-raglan"
+            "@id": "https://yowabybd.vercel.app/#product-beanie"
           }
         },
         {
           "@type": "ListItem",
           "position": 4,
           "item": {
-            "@id": "https://yowabybd.vercel.app/#product-ringer-tee"
+            "@id": "https://yowabybd.vercel.app/#product-liberty-raglan"
           }
         },
         {
           "@type": "ListItem",
           "position": 5,
           "item": {
-            "@id": "https://yowabybd.vercel.app/#product-yowa-long-sleeve"
+            "@id": "https://yowabybd.vercel.app/#product-ringer-tee"
           }
         },
         {
           "@type": "ListItem",
           "position": 6,
           "item": {
-            "@id": "https://yowabybd.vercel.app/#product-bybd-tee"
+            "@id": "https://yowabybd.vercel.app/#product-yowa-long-sleeve"
           }
         },
         {
           "@type": "ListItem",
           "position": 7,
           "item": {
-            "@id": "https://yowabybd.vercel.app/#product-logo-tee"
+            "@id": "https://yowabybd.vercel.app/#product-bybd-tee"
           }
         },
         {
           "@type": "ListItem",
           "position": 8,
           "item": {
-            "@id": "https://yowabybd.vercel.app/#product-joggers"
+            "@id": "https://yowabybd.vercel.app/#product-logo-tee"
           }
         },
         {
           "@type": "ListItem",
           "position": 9,
           "item": {
-            "@id": "https://yowabybd.vercel.app/#product-jorts"
+            "@id": "https://yowabybd.vercel.app/#product-joggers"
           }
         },
         {
           "@type": "ListItem",
           "position": 10,
           "item": {
-            "@id": "https://yowabybd.vercel.app/#product-skull-cap"
+            "@id": "https://yowabybd.vercel.app/#product-jorts"
           }
         },
         {
           "@type": "ListItem",
           "position": 11,
           "item": {
-            "@id": "https://yowabybd.vercel.app/#product-cap-042"
+            "@id": "https://yowabybd.vercel.app/#product-skull-cap"
           }
         }
       ]
@@ -1561,6 +1561,11 @@ const BEAD_COLOURS = { name: 'Bead colour', values: [{ v: 'White', sw: '#F4F1EA'
 const capLooks = (C, slug) => BEAD_COLOURS.values.map(b => { const k = b.v.toLowerCase(); return { when: { Colour: C, 'Bead colour': b.v }, images: slug === 'black' ? [IMG + 'cap-black-front-' + k + '.webp', IMG + 'cap-black-side-' + k + '.webp'].concat(k === 'red' ? [IMG + 'cap-black-rear-red.webp', IMG + 'cap-black-rear-red-2.webp'] : []) : [IMG + 'cap-' + slug + '-' + k + '.webp'] }; });   // the rear view is a real photo, so only the red beads have one for now
 const skullLook = (C, B, imgs) => ({ when: { Colour: C, Beads: B }, images: imgs.map(f => IMG + f + '.webp') });
 const PRODUCTS = [
+  // In stock now, so it leads; the made-to-order pieces follow.
+  { id: 'cap-042', name: '042 Cap', cat: 'caps', cut: true, price: 45000, art: 'cap', sizes: ['One size'],
+    opts: [{ name: 'Colour', values: [{ v: 'Black', sw: '#121212' }, { v: 'Green', sw: '#2F5A38' }, { v: 'Navy', sw: '#1B2A5E' }, { v: 'Green & Yellow', sw: 'linear-gradient(135deg,#2F5A38 50%,#F2A60C 50%)' }] }, BEAD_COLOURS],
+    looks: [].concat(capLooks('Black', 'black'), capLooks('Green', 'green'), capLooks('Navy', 'navy'), capLooks('Green & Yellow', 'green-yellow')),
+    desc: 'The 042 patch cap: 042, the YOWA wordmark, the heart, the flame and the signature down the side. Pick the colour, and the beads in white, red, purple or black. One size.' },
   // The camp cap comes in six, and every colourway is its own set of photos, so
   // the looks below are keyed on Colour alone — same idea as the raglan, fewer
   // moving parts. Where a colourway has no front shot yet, its first photo is
@@ -1574,8 +1579,8 @@ const PRODUCTS = [
       { when: { Colour: 'Check' },       images: [IMG + 'camp-check-back.webp', IMG + 'camp-check-inside.webp'] },
       { when: { Colour: 'Red Plaid' },   images: [IMG + 'camp-red-front.webp', IMG + 'camp-red-back.webp', IMG + 'camp-red-side.webp', IMG + 'camp-red-inside.webp'] },
       { when: { Colour: 'Leopard' },     images: [IMG + 'camp-leopard-front.webp', IMG + 'camp-leopard-inside.webp'] },
-      { when: { Colour: 'Pink' },        images: [IMG + 'camp-pink-front.webp', IMG + 'camp-pink-back.webp', IMG + 'camp-pink-inside.webp'] },
-      { when: { Colour: 'Purple Plaid' },images: [IMG + 'camp-purple-front.webp', IMG + 'camp-purple-side.webp', IMG + 'camp-purple-inside.webp'] }],
+      { when: { Colour: 'Pink' },        images: [IMG + 'camp-pink-front.webp', IMG + 'camp-pink-back.webp', IMG + 'camp-pink-side.webp', IMG + 'camp-pink-inside.webp'] },
+      { when: { Colour: 'Purple Plaid' },images: [IMG + 'camp-purple-front.webp', IMG + 'camp-purple-back.webp', IMG + 'camp-purple-side.webp', IMG + 'camp-purple-inside.webp'] }],
     desc: 'Five-panel camp cap with the YOWA monogram stitched on the front, the signature across the back, and the heart, swords and dragon under the brim. Brass eyelets, webbing strap, one size. Six colourways. Made to order.' },
   { id: 'beanie', name: 'Beanie', cat: 'caps', isNew: true, cut: true, preorder: true, price: 16000, art: 'beanie', sizes: ['One size'],
     opts: [{ name: 'Colour', values: [{ v: 'Black', sw: '#121212' }, { v: 'Pink', sw: '#F08CB4' }] }],
@@ -1613,11 +1618,8 @@ const PRODUCTS = [
     opts: [{ name: 'Colour', values: [{ v: 'Grey', sw: CAMO }, { v: 'Black', sw: '#121212' }] }, SKULL_BEADS],
     looks: [skullLook('Grey', 'No beads', ['skull-camo-sig', 'skull-camo']), skullLook('Grey', 'White beads', ['skull-camo-back-white', 'skull-camo-front-white']), skullLook('Grey', 'Black beads', ['skull-camo-back-black', 'skull-camo-front-black']),
       skullLook('Black', 'No beads', ['skull-black-back-plain', 'skull-black-front-plain']), skullLook('Black', 'White beads', ['skull-black-back-white', 'skull-black-white']), skullLook('Black', 'Black beads', ['skull-black-back-black', 'skull-black-front-black'])],
-    desc: 'Skull cap with stitched seams, in grey camo or black. Keep it clean or add white or black beads. One size.' },
-  { id: 'cap-042', name: '042 Cap', cat: 'caps', cut: true, price: 45000, art: 'cap', sizes: ['One size'],
-    opts: [{ name: 'Colour', values: [{ v: 'Black', sw: '#121212' }, { v: 'Green', sw: '#2F5A38' }, { v: 'Navy', sw: '#1B2A5E' }, { v: 'Green & Yellow', sw: 'linear-gradient(135deg,#2F5A38 50%,#F2A60C 50%)' }] }, BEAD_COLOURS],
-    looks: [].concat(capLooks('Black', 'black'), capLooks('Green', 'green'), capLooks('Navy', 'navy'), capLooks('Green & Yellow', 'green-yellow')),
-    desc: 'The 042 patch cap: 042, the YOWA wordmark, the heart, the flame and the signature down the side. Pick the colour, and the beads in white, red, purple or black. One size.' }
+    desc: 'Skull cap with stitched seams, in grey camo or black. Keep it clean or add white or black beads. One size.' }
+
 ];
 // Categories for the menu's Shop list and the side shop
 const CATS = [['new', 'New'], ['all', 'All'], ['tops', 'Tops'], ['caps', 'Caps'], ['bottoms', 'Bottoms']];
