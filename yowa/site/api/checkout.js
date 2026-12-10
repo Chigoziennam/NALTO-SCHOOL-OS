@@ -24,6 +24,7 @@ const PICKUP_AT = 'Enugu';
 // soldOut and soldOutWhen in index.html.
 const SOLD_OUT = {
   'liberty-raglan': { sizes: ['XXL'], when: [{ Colour: 'Black' }, { Colour: 'Blue' }] },
+  'beanie':         { when: [{ Colour: 'Black' }] },
   'ringer-tee':     { sizes: ['XXL'] }
 };
 const isSoldOut = it => {
