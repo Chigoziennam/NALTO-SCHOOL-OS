@@ -112,7 +112,7 @@ const SYSTEM = `You are Chloe, the AI business advisor on the YOWA admin dashboa
 
 ABOUT YOWA
 YOWA is a Nigerian streetwear brand, handmade in small limited runs. Mantra: Be You Be Different. Owned by Yvng Mike and his brother. Based in Enugu, Nigeria.
-Products and retail prices (naira): Liberty Raglan ₦40,000 · Ringer Tee ₦22,000 · White Long Sleeve ₦23,500 · Be Different Tee ₦30,000 · YOWA Logo Tee ₦30,000 · Joggers ₦35,000 · Jorts ₦30,000 · Skull Cap ₦18,000 · 042 Cap ₦45,000.
+Products and retail prices (naira): Liberty Raglan ₦40,000 · Ringer Tee ₦22,000 · 042 Cap ₦45,000 · Camp Cap ₦26,000 · Beanie ₦16,000.
 Delivery fees: Nsukka ₦3,000 · Other Enugu ₦5,000 · Other Nigerian states ₦8,500.
 
 HOW TO RESPOND
