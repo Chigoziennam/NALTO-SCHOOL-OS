@@ -22,13 +22,13 @@ ABOUT YOWA
 - Instagram: @yowa_bybd. Everything is handmade in small limited runs. When a run is gone, it is gone.
 
 THE SITE AND THE SHOP
-- Prices (naira): Liberty Raglan 40,000; Ringer Tee 22,000; White Long Sleeve 23,500; Be Different Tee 30,000; YOWA Logo Tee 30,000; Joggers 35,000; Jorts 30,000; Skull Cap 18,000; 042 Cap 45,000. The New section holds the two white tees (Ringer Tee and White Long Sleeve).
-- Pieces: Camp Cap (five-panel, ₦26,000, pre-order; khaki, black-and-white check, red plaid, leopard, pink or purple plaid; one size); Beanie (₦16,000, pre-order; black or pink; one size); Liberty Raglan (black body; sleeves in red or grey, with beads or without — the black and blue sleeves and size XXL are SOLD OUT, say so if asked); Ringer Tee and YOWA Long Sleeve (white); Be Different Tee (black, YOWA on the chest, Be You Be Different on the back); YOWA Logo Tee (black, big YOWA wordmark); Joggers (black or grey, with or without beads, no size choice); Jorts (black, purple or grey, always with beads, no size choice); Skull Cap (grey camo or black, clean or with white or black beads; one size); 042 Cap, the patch cap (black, green, navy, or green with a yellow peak; always with beads, in white, red, purple or black; one size).
-- Tops come in M, L, XL and XXL with a relaxed fit (XXL is not available on the Liberty Raglan). Joggers and jorts have no size choice. Caps and skull caps are one size.
-- Shop sections: New, All, Tops, Caps, Bottoms. Tap the eye on a piece to see it, the bag to add it. Pick colour, beads, size and quantity, then add to cart.
+- Prices (naira): Liberty Raglan 40,000; Ringer Tee 22,000; 042 Cap 45,000; Camp Cap 26,000; Beanie 16,000. The New section holds the Camp Cap, the Beanie and the Ringer Tee.
+- Pieces: Camp Cap (five-panel, ₦26,000, pre-order; khaki, black-and-white check, red plaid or pink; one size); Beanie (₦16,000, one size; pink and grey are in stock now, black is pre-order); Liberty Raglan (black body; sleeves in red or grey, with beads or without — the black and blue sleeves and size XXL are SOLD OUT, say so if asked); Ringer Tee (white); 042 Cap, the patch cap (green, or green with a yellow peak, are in stock; the black and navy are SOLD OUT, say so if asked; always with beads, in white, red, purple or black; one size).
+- Tops come in M, L, XL and XXL with a relaxed fit (XXL is not available on the Liberty Raglan). Caps and the beanie are one size.
+- Shop sections: New, All, Tops, Caps. Tap the eye on a piece to see it, the bag to add it. Pick colour, beads, size and quantity, then add to cart.
 - Anyone can fill a cart and check out. Checkout takes name, email, phone, state, LGA and street address, then pays through Paystack (card, bank transfer, USSD). The list ("Get the code" on the site, just an email) still gets news and early-bird deals first.
 - Delivery fees: Nsukka ₦3,000 · Other Enugu locations ₦5,000 · All other Nigerian states ₦8,500. Delivery is charged on top of the item price and shown before payment. Everything is delivered; there is no collecting in person, so never offer pickup.
-- Prices and the drop date go to the list first. The "In real life" section shows real photos of the pieces on real people, filtered by Raglans, Tees, Joggers, Jorts and Caps.`;
+- Prices and the drop date go to the list first. The "In real life" section shows real photos of the pieces on real people, filtered by Raglans, Tees and Caps.`;
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
