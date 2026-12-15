@@ -28,7 +28,8 @@
   /* 01 ── hero */
   var hi = doc.querySelector('.hero-in'), by = hi && hi.querySelector('.hero-bybd');
   if (by) {
-    var h = el('div', 'xm-hero', '<span class="eb">The Christmas edit · Enugu</span><span class="ti" role="img" aria-label="Yowa-mas">Yowa<i></i>mas</span><a class="btn solid" href="#gift-edit">Shop the gift edit</a>');
+    var FL = '<svg class="fl" viewBox="-12 -12 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path id="xm-arm" d="M0 0V-10M0 -6L-3 -9M0 -6L3 -9"/><use href="#xm-arm" transform="rotate(60)"/><use href="#xm-arm" transform="rotate(120)"/><use href="#xm-arm" transform="rotate(180)"/><use href="#xm-arm" transform="rotate(240)"/><use href="#xm-arm" transform="rotate(300)"/></g></svg>';
+    var h = el('div', 'xm-hero', '<span class="eb"><i></i>The Christmas edit · Enugu<i></i></span><span class="ti" role="img" aria-label="Yowa-mas"><b>YOWA</b>' + FL + '<b>MAS</b></span><span class="ln" aria-hidden="true"></span><a class="btn solid" href="#gift-edit">Shop the gift edit</a>');
     by.insertAdjacentElement('afterend', h);
   }
 
@@ -120,30 +121,53 @@
   };
   drawLights(); var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawLights, 200); });
 
-  /* 04 ── snow */
+  /* 04 ── snow: three depths, soft flakes, a gentle wind that comes and goes */
   var cv = el('canvas', 'xm-snow'); cv.setAttribute('aria-hidden', 'true'); doc.body.appendChild(cv);
   var cx = cv.getContext && cv.getContext('2d');
   if (cx) {
-    var flakes = [], W = 0, H = 0, dpr = 1, run = false, raf = 0, lastT = 0;
+    var flakes = [], W = 0, H = 0, dpr = 1, run = false, raf = 0, lastT = 0, clock = 0, sprites = null, spriteTheme = '';
+    // Pre-drawn sprites keep a hundred flakes cheap: a soft dot, a blurred bokeh disc and a six-armed crystal.
+    var makeSprites = function (light) {
+      var col = light ? '110,60,210' : '255,255,255', out = {};
+      var mk = function (n, fn) { var c = doc.createElement('canvas'); c.width = c.height = n; fn(c.getContext('2d'), n / 2); return c; };
+      out.dot = mk(32, function (g, r) { var gr = g.createRadialGradient(r, r, 0, r, r, r); gr.addColorStop(0, 'rgba(' + col + ',1)'); gr.addColorStop(.45, 'rgba(' + col + ',.75)'); gr.addColorStop(1, 'rgba(' + col + ',0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); });
+      out.bokeh = mk(64, function (g, r) { var gr = g.createRadialGradient(r, r, 0, r, r, r); gr.addColorStop(0, 'rgba(' + col + ',.55)'); gr.addColorStop(.7, 'rgba(' + col + ',.3)'); gr.addColorStop(1, 'rgba(' + col + ',0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+      out.star = mk(48, function (g, r) { g.translate(r, r); g.strokeStyle = 'rgba(' + col + ',.95)'; g.lineWidth = 2.2; g.lineCap = 'round'; for (var i = 0; i < 6; i++) { g.save(); g.rotate(i * Math.PI / 3); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -19); g.moveTo(0, -11); g.lineTo(-5, -16); g.moveTo(0, -11); g.lineTo(5, -16); g.stroke(); g.restore(); } });
+      return out;
+    };
     var size = function () { dpr = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    var seed = function () { flakes = []; var n = W < 700 ? 26 : 52; for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: .9 + Math.random() * 2.2, v: 14 + Math.random() * 26, s: Math.random() * 6.28, a: .4 + Math.random() * .5 }); };
+    var seed = function () {
+      flakes = []; var k = W < 700 ? .55 : 1, i, add = function (n, mk) { for (i = 0; i < n * k; i++) flakes.push(mk()); };
+      var r = Math.random;
+      add(70, function () { return { l: 0, x: r() * W, y: r() * H, s: 4 + r() * 5, v: 16 + r() * 16, ph: r() * 6.28, a: .35 + r() * .3, sp: 'dot' }; });        // far: small, slow, faint
+      add(34, function () { return { l: 1, x: r() * W, y: r() * H, s: 8 + r() * 7, v: 34 + r() * 26, ph: r() * 6.28, a: .5 + r() * .35, sp: 'dot' }; });      // middle
+      add(7,  function () { return { l: 2, x: r() * W, y: r() * H, s: 26 + r() * 26, v: 70 + r() * 40, ph: r() * 6.28, a: .22 + r() * .2, sp: 'bokeh' }; });   // near: out of focus, quick
+      add(9,  function () { return { l: 1, x: r() * W, y: r() * H, s: 12 + r() * 9, v: 28 + r() * 22, ph: r() * 6.28, a: .55 + r() * .3, sp: 'star', rot: r() * 6.28, rs: (r() - .5) * 1.2 }; }); // a few crystals
+    };
     var tick = function (t) {
       if (!run) return; raf = requestAnimationFrame(tick);
-      if (t - lastT < 33) return; var dt = Math.min(.1, (t - lastT) / 1000 || .033); lastT = t;
-      var light = root.dataset.theme === 'light';
+      var dt = Math.min(.05, (t - lastT) / 1000 || .016); lastT = t; clock += dt;
+      var th = root.dataset.theme === 'light' ? 'l' : 'd'; if (th !== spriteTheme) { sprites = makeSprites(th === 'l'); spriteTheme = th; }
+      var wind = Math.sin(clock * .35) * 14 + Math.sin(clock * .13) * 8;     // a slow breeze, left then right
       cx.clearRect(0, 0, W, H);
       for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i]; f.y += f.v * dt; f.s += dt * .8; f.x += Math.sin(f.s) * 10 * dt;
-        if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; } if (f.x > W + 6) f.x = -6; if (f.x < -6) f.x = W + 6;
-        cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.2832); cx.fillStyle = light ? 'rgba(122,47,224,' + (f.a * .55) + ')' : 'rgba(255,255,255,' + f.a + ')'; cx.fill();
+        var f = flakes[i], depth = 0.5 + f.l * .5;
+        f.y += f.v * dt; f.x += (Math.sin(clock * (.6 + f.l * .2) + f.ph) * 12 + wind * depth) * dt;
+        if (f.y > H + 40) { f.y = -40; f.x = Math.random() * W; } if (f.x > W + 40) f.x = -40; else if (f.x < -40) f.x = W + 40;
+        cx.globalAlpha = f.a;
+        if (f.sp === 'star') { f.rot += f.rs * dt; cx.save(); cx.translate(f.x, f.y); cx.rotate(f.rot); cx.drawImage(sprites.star, -f.s / 2, -f.s / 2, f.s, f.s); cx.restore(); }
+        else cx.drawImage(sprites[f.sp], f.x - f.s / 2, f.y - f.s / 2, f.s, f.s);
       }
+      cx.globalAlpha = 1;
     };
     var go = function () { if (run || doc.hidden) return; run = true; lastT = performance.now(); raf = requestAnimationFrame(tick); };
     var stop = function () { run = false; cancelAnimationFrame(raf); };
     size(); seed();
-    if (reduced()) { var l = root.dataset.theme === 'light'; cx.clearRect(0, 0, W, H); flakes.forEach(function (f) { cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.2832); cx.fillStyle = l ? 'rgba(122,47,224,' + f.a * .5 + ')' : 'rgba(255,255,255,' + f.a * .8 + ')'; cx.fill(); }); }
-    else { go(); doc.addEventListener('visibilitychange', function () { doc.hidden ? stop() : go(); }); }
-    addEventListener('resize', function () { size(); seed(); });
+    if (reduced()) {   // no motion: one still frame of snow
+      var light = root.dataset.theme === 'light'; sprites = makeSprites(light);
+      flakes.forEach(function (f) { cx.globalAlpha = f.a * .8; cx.drawImage(sprites[f.sp], f.x - f.s / 2, f.y - f.s / 2, f.s, f.s); });
+    } else { go(); doc.addEventListener('visibilitychange', function () { doc.hidden ? stop() : go(); }); }
+    var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { size(); seed(); }, 150); });
   }
 
   /* 05 ── gift note, used by the checkout through window.xmasGift */
