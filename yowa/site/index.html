@@ -5,7 +5,7 @@
 <script>try{if(localStorage.getItem("yowa-theme")==="\"light\"")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>YOWA by BD — Nigerian Streetwear, Handmade in Enugu</title>
-<meta name="description" content="Handmade Nigerian streetwear from Enugu. The Liberty Raglan, the Ringer Tee, the 042 cap, the camp cap and the beanie. Limited runs, card or transfer, delivered nationwide.">
+<meta name="description" content="Handmade Nigerian streetwear from Enugu. The Liberty Raglan, the Ringer Tee, the Swag Baby Tee, the 042 cap, the camp cap and the beanie. Limited runs, card or transfer, delivered nationwide.">
 <link rel="canonical" href="https://yowabybd.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YOWA by BD">
@@ -97,7 +97,7 @@
       "@type": "ItemList",
       "@id": "https://yowabybd.vercel.app/#catalogue",
       "name": "The YOWA shop",
-      "numberOfItems": 5,
+      "numberOfItems": 6,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -124,12 +124,19 @@
           "@type": "ListItem",
           "position": 4,
           "item": {
-            "@id": "https://yowabybd.vercel.app/#product-liberty-raglan"
+            "@id": "https://yowabybd.vercel.app/#product-swag-baby-tee"
           }
         },
         {
           "@type": "ListItem",
           "position": 5,
+          "item": {
+            "@id": "https://yowabybd.vercel.app/#product-liberty-raglan"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
           "item": {
             "@id": "https://yowabybd.vercel.app/#product-ringer-tee"
           }
@@ -222,6 +229,29 @@
         "price": 22000,
         "priceCurrency": "NGN",
         "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": {
+          "@id": "https://yowabybd.vercel.app/#brand"
+        }
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://yowabybd.vercel.app/#product-swag-baby-tee",
+      "name": "YOWA Swag Baby Tee",
+      "sku": "swag-baby-tee",
+      "description": "Fitted black baby tee with #SWAG in leopard print, a red CERTIFIED stamp and the Nigerian flag at the hem. Made to order.",
+      "image": "https://yowabybd.vercel.app/img/products/swag-front.webp",
+      "brand": {
+        "@id": "https://yowabybd.vercel.app/#brand"
+      },
+      "category": "Apparel & Accessories > Clothing",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://yowabybd.vercel.app/",
+        "price": 18600,
+        "priceCurrency": "NGN",
+        "availability": "https://schema.org/PreOrder",
         "itemCondition": "https://schema.org/NewCondition",
         "seller": {
           "@id": "https://yowabybd.vercel.app/#brand"
@@ -1405,6 +1435,9 @@ const PRODUCTS = [
       { when: { Colour: 'Pink' },  images: [IMG + 'beanie-pink.webp'] },
       { when: { Colour: 'Grey' },  images: [IMG + 'beanie-white.webp'] }],
     desc: 'Ribbed beanie with the YOWA signature sprayed across a green brush stroke and the horse running out of it. Pink and grey are in stock now; black is made to order. One size.' },
+  { id: 'swag-baby-tee', name: 'Swag Baby Tee', colour: 'Black', cat: 'tops', isNew: true, cut: true, preorder: true, price: 18600, art: 'raglan', sizes: ['S', 'M', 'L', 'XL'],
+    images: [IMG + 'swag-front.webp', IMG + 'swag-back.webp'],
+    desc: 'Fitted black baby tee with #SWAG in leopard print across the chest, a red CERTIFIED stamp and the Nigerian flag at the hem. On the back: heart, cross and S at the neck, and butterflies over "Be your Best Different". Made to order.' },
   { id: 'liberty-raglan', name: 'Liberty Raglan', cat: 'tops', cut: true, price: 40000, art: 'raglan', sizes: SIZES, soldOut: ['XXL'],
     soldOutWhen: [{ Colour: 'Black' }, { Colour: 'Blue' }],   // black and blue raglans are gone; red and grey are not
     opts: [{ name: 'Colour', values: [{ v: 'Black', sw: '#121212' }, { v: 'Red', sw: '#D3202B' }, { v: 'Blue', sw: '#1F5BD8' }, { v: 'Grey', sw: '#5E5E63' }] }, BEADS],
@@ -2627,7 +2660,7 @@ const LIBRARY = [
     if (/code|password|early|access/.test(q)) return "The code goes to the list first. Join with your email in the Get the code section and it lands in your inbox before the shop opens.";
     if (/when|date|drop|time/.test(q)) return CONFIG.DROP_AT ? 'The drop opens ' + new Date(CONFIG.DROP_AT).toLocaleString() + '. The list gets the code first.' : "The date drops soon. Join the list and you'll hear first.";
     if (/size|fit|small|large/.test(q)) return 'Raglans and tees come in M to XXL with a relaxed fit. Caps and the beanie are one size. Tell me your height and usual size and I will suggest one.';
-    if (/price|cost|how much|₦|naira/.test(q)) return 'Raglan ₦40,000, Ringer Tee ₦22,000, 042 Cap ₦45,000, Camp Cap ₦26,000, Beanie ₦16,000.';
+    if (/price|cost|how much|₦|naira/.test(q)) return 'Raglan ₦40,000, Ringer Tee ₦22,000, Swag Baby Tee ₦18,600, 042 Cap ₦45,000, Camp Cap ₦26,000, Beanie ₦16,000.';
     if (/order|deliver|ship|track/.test(q)) return 'Once orders open you can track yours with your order number and email. For anything urgent a person will reply on WhatsApp.';
     return "Good question. A person from YOWA can help with that on Instagram @yowa_bybd while I learn more.";
   }
