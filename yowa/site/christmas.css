@@ -19,6 +19,20 @@ html.xmas:not([data-theme="light"]) .frame.cut img{filter:drop-shadow(0 0 10px r
 html.xmas:not([data-theme="light"]) .pv-media.cut{background:radial-gradient(60% 55% at 50% 45%,rgba(226,58,46,.28),rgba(232,200,121,.08) 60%,rgba(226,58,46,0) 74%),var(--void-2)}
 html.xmas:not([data-theme="light"]) .pv-media.cut .pv-slide img{filter:drop-shadow(0 0 12px rgba(255,190,150,.5)) drop-shadow(0 0 30px rgba(226,58,46,.45)) drop-shadow(0 0 16px rgba(232,200,121,.25)) drop-shadow(0 20px 24px rgba(0,0,0,.4))}
 
+/* 06 decor: canopy + garland */
+.xm-canopy{position:absolute;left:0;right:0;top:calc(56px + env(safe-area-inset-top,0px));z-index:0;pointer-events:none;overflow:visible}
+.xm-canopy svg,.xm-garland svg{display:block;overflow:visible}
+.xm-canopy .bl circle,.xm-garland .bl circle{fill:#FFE2A6}
+.xm-canopy .bl,.xm-garland .bl{filter:drop-shadow(0 0 3px rgba(255,205,120,.95)) drop-shadow(0 0 8px rgba(255,170,70,.55))}
+.xm-canopy .tw,.xm-garland .tw{animation:xmTw 2.8s ease-in-out infinite}
+.xm-canopy .sw{animation:xmSw 5s ease-in-out infinite alternate}
+@keyframes xmSw{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.xm-canopy svg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.xm-gifts{position:relative}
+.xm-garland{position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:1}
+.xm-gifts .wrap{position:relative;z-index:2;padding-top:clamp(30px,5vw,50px)}
+@media (prefers-reduced-motion:reduce){.xm-canopy .sw,.xm-canopy .tw,.xm-garland .tw{animation:none}}
+
 /* 01 hero: the brand's wide lettering, warm white to gold, with a snowflake for the dot */
 .xm-hero{display:grid;gap:14px;justify-items:center;margin-top:10px;position:relative}
 .xm-hero .eb{display:flex;align-items:center;gap:12px;font:700 clamp(8px,2.2vw,10.5px)/1 "Syncopate","Arial Black",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--xm-gold);text-shadow:0 0 14px rgba(0,0,0,.7)}
