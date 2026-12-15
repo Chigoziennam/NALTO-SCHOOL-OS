@@ -80,6 +80,9 @@ async function saveOrder(row) {
 // one line to change — and the host must be confirmed resolving first.
 const RETURN_TO = 'https://yowabybd.vercel.app';
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+// A gift note: who it is for and a short message. The pipe is how order lines are
+// joined, so it can never appear inside one.
+const clean = (v, n) => clip(typeof v === 'string' ? v.replace(/[|\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ') : '', n);
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
@@ -110,6 +113,9 @@ export default async function handler(req, res) {
   }
   if (!lines.length) return res.status(400).json({ error: 'The cart is empty' });
 
+  const g = b.gift && typeof b.gift === 'object' && b.gift.on ? { to: clean(b.gift.to, 60), msg: clean(b.gift.msg, 140) } : null;
+  const giftLine = g ? ('GIFT' + (g.to ? ' for ' + g.to : '') + (g.msg ? ': ' + g.msg : '')) : '';
+
   const delivery = calcDelivery(state, lga, fulfil);
   const grand = total + delivery;
   const deliveryLabel = pickup ? ('Pickup, ' + PICKUP_AT) : (state === 'Enugu' ? (lga ? lga + ', Enugu' : 'Enugu') : state);
@@ -130,7 +136,7 @@ export default async function handler(req, res) {
             { display_name: 'Order', variable_name: 'order', value: lines.join(' | ') },
             { display_name: pickup ? 'Pickup' : 'Deliver to', variable_name: 'address', value: deliverTo },
             { display_name: 'Delivery fee', variable_name: 'delivery', value: feeLabel }
-          ]
+          ].concat(g ? [{ display_name: 'Gift note', variable_name: 'gift', value: giftLine }] : [])
         }
       })
     });
@@ -150,7 +156,7 @@ export default async function handler(req, res) {
       status: 'pending',
       amount: grand, subtotal: total, delivery_fee: delivery,
       fulfil, name, email, phone, address, state, lga,
-      items: lines.join(' | ')
+      items: lines.concat(g ? [giftLine] : []).join(' | ')
     });
 
     return res.status(200).json({ url: j.data.authorization_url, reference: j.data.reference, delivery, fulfil });

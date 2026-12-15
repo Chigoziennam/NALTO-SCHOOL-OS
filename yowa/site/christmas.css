@@ -1,0 +1,72 @@
+/* YOWA Christmas. Every rule is scoped to html.xmas, which christmas.js only sets
+   between its start and end dates, so after the end date none of this applies.
+   To remove it for good: delete this file, christmas.js, and the CHRISTMAS lines
+   in index.html. */
+html.xmas{--xm-red:#E23A2E;--xm-gold:#E8C879;--xm-pine:#1F8A5B}
+
+/* 03 string lights */
+.xm-lights{position:fixed;left:0;top:0;width:100%;height:30px;z-index:51;pointer-events:none}
+.xm-lights svg{display:block;width:100%;height:100%;overflow:visible}
+.xm-lights .w{fill:none;stroke:rgba(120,96,170,.55);stroke-width:1.3}
+.xm-lights .b{animation:xmTw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes xmTw{0%,100%{opacity:1}50%{opacity:.38}}
+.hold .xm-lights{opacity:0}
+
+/* 04 snow + glow */
+.xm-snow{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+html.xmas:not([data-theme="light"]) .frame.cut{background:radial-gradient(60% 55% at 50% 50%,rgba(226,58,46,.30),rgba(232,200,121,.10) 58%,rgba(226,58,46,0) 74%)}
+html.xmas:not([data-theme="light"]) .frame.cut img{filter:drop-shadow(0 0 10px rgba(255,190,150,.5)) drop-shadow(0 0 26px rgba(226,58,46,.5)) drop-shadow(0 0 14px rgba(232,200,121,.28)) drop-shadow(0 16px 18px rgba(0,0,0,.4))}
+html.xmas:not([data-theme="light"]) .pv-media.cut{background:radial-gradient(60% 55% at 50% 45%,rgba(226,58,46,.28),rgba(232,200,121,.08) 60%,rgba(226,58,46,0) 74%),var(--void-2)}
+html.xmas:not([data-theme="light"]) .pv-media.cut .pv-slide img{filter:drop-shadow(0 0 12px rgba(255,190,150,.5)) drop-shadow(0 0 30px rgba(226,58,46,.45)) drop-shadow(0 0 16px rgba(232,200,121,.25)) drop-shadow(0 20px 24px rgba(0,0,0,.4))}
+
+/* 01 hero */
+.xm-hero{display:grid;gap:10px;justify-items:center;margin-top:6px;position:relative}
+.xm-hero .eb{font:700 clamp(9px,2.4vw,11px)/1 "Syncopate","Arial Black",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--xm-gold);text-shadow:0 0 14px rgba(0,0,0,.6)}
+.xm-hero .ti{display:flex;align-items:center;gap:.16em;font:400 clamp(54px,17vw,92px)/.9 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;
+  background:linear-gradient(180deg,#fff 0,#ffd9d4 42%,var(--xm-red) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(226,58,46,.5)) drop-shadow(0 2px 8px rgba(8,6,14,.55))}
+.xm-hero .ti i{display:block;width:.2em;height:.2em;border-radius:50%;background:var(--xm-gold);box-shadow:0 0 18px var(--xm-gold);flex:none}
+.xm-hero .btn{margin-top:4px}
+@media (min-width:960px){.xm-hero{justify-items:start}.xm-hero .ti{font-size:clamp(80px,7.4vw,124px)}}
+
+/* 02 gift edit */
+.xm-gifts{background:radial-gradient(90% 70% at 50% 0,rgba(226,58,46,.10),transparent 70%)}
+.xm-gifts .sec-head h2 em{font-style:normal;color:var(--xm-gold)}
+.xm-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);max-width:1080px;margin-inline:auto}
+.xm-tile{position:relative;display:grid;justify-items:center;gap:8px;text-align:center;padding:clamp(12px,2vw,20px) clamp(8px,1.6vw,16px) clamp(14px,2vw,20px);border:1px solid var(--line);border-radius:14px;background:var(--panel);color:inherit;cursor:pointer;font:inherit;overflow:hidden;transition:transform .35s var(--e-settle),border-color .25s}
+.xm-tile:hover{transform:translateY(-3px);border-color:rgba(232,200,121,.55)}
+.xm-tile .rib{position:absolute;top:0;right:clamp(10px,2vw,22px);width:clamp(18px,3vw,26px);height:clamp(36px,6vw,52px);background:var(--xm-red);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.xm-tile img{width:100%;max-width:240px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 0 12px rgba(255,190,150,.45)) drop-shadow(0 0 26px rgba(226,58,46,.45))}
+.xm-tile .nm{font:700 clamp(9px,2.3vw,11.5px)/1.2 "Syncopate","Arial Black",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.xm-tile .pr{color:var(--mut);font-size:clamp(12px,2.8vw,14px)}
+.xm-tile .tg{display:inline-block;padding:6px 12px;border:1px solid var(--xm-gold);border-radius:99px;color:var(--xm-gold);font:700 clamp(8px,2vw,9px)/1 "Syncopate","Arial Black",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+@media (max-width:640px){.xm-row{grid-template-columns:repeat(2,minmax(0,1fr))}.xm-row .xm-tile:nth-child(3){grid-column:1 / -1;max-width:50%;justify-self:center;width:100%}}
+
+/* 05 ribbon */
+.xm-ribbon{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;max-width:1080px;margin:0 auto clamp(22px,3vw,34px);padding:clamp(14px,2vw,20px) clamp(16px,2.4vw,26px);border:1px solid rgba(232,200,121,.4);border-radius:14px;background:linear-gradient(120deg,rgba(226,58,46,.18),rgba(122,47,224,.16))}
+.xm-ribbon .eb{display:block;font:700 10px/1 "Syncopate","Arial Black",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--xm-gold);margin-bottom:8px}
+.xm-ribbon .hd{margin:0;font:400 clamp(22px,4.6vw,34px)/1 "Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.xm-ribbon .sb{margin:6px 0 0;color:var(--mut);font-size:13.5px;line-height:1.45;max-width:52ch}
+.xm-cd{display:flex;gap:8px}
+.xm-cd div{min-width:62px;text-align:center;padding:9px 6px;border-radius:9px;background:rgba(0,0,0,.4);border:1px solid var(--line)}
+.xm-cd b{display:block;font:700 24px/1 "Space Mono",ui-monospace,monospace}
+.xm-cd i{font:700 7.5px/1 "Syncopate","Arial Black",sans-serif;font-style:normal;letter-spacing:.2em;color:var(--mut)}
+[data-theme="light"] .xm-ribbon .sb,[data-theme="light"] .xm-cd i{color:#4a3d6b}
+[data-theme="light"] .xm-cd div{background:rgba(255,255,255,.6)}
+
+/* 05 gift note at checkout */
+.xm-gift{margin:2px 0 18px;padding:16px;border:1px solid rgba(232,200,121,.38);border-radius:16px;background:linear-gradient(145deg,rgba(226,58,46,.08),rgba(232,200,121,.04))}
+.xm-gift .tg{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:0;color:#fff;font:600 16px/1.3 var(--f-shop);text-align:left;cursor:pointer}
+.xm-gift .bx{flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--xm-gold);display:grid;place-items:center;color:transparent;transition:background .2s,color .2s}
+.xm-gift .tg[aria-checked="true"] .bx{background:var(--xm-gold);color:#1a1020}
+.xm-gift .bx svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.xm-gift .fl{display:grid;gap:10px;margin-top:14px}
+.xm-gift .fl[hidden]{display:none}
+.xm-gift .co-label{margin:0 0 6px;display:block}
+.xm-gift .ct{font-size:12px;color:var(--mut);text-align:right;margin-top:4px}
+.xm-gift .nt{font-size:12.5px;color:var(--mut);line-height:1.5;margin:0}
+.xm-recap{margin:0 0 14px;padding:12px 16px;border:1px solid rgba(232,200,121,.38);border-radius:14px;background:rgba(232,200,121,.06)}
+.xm-recap b{display:block;font:700 10px/1 var(--f-label);letter-spacing:.18em;text-transform:uppercase;color:var(--xm-gold);margin-bottom:6px}
+.xm-recap p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
+
+@media (prefers-reduced-motion:reduce){.xm-lights .b{animation:none}.xm-tile{transition:none}}
