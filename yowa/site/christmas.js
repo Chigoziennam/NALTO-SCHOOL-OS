@@ -40,9 +40,10 @@
   ];
   var drop = doc.getElementById('drop');
   if (drop) {
-    var sec = el('section', 'sec xm-gifts', '<div class="wrap"><div class="sec-head"><h2 class="display">The gift <em>edit</em></h2><p>Three easy yeses, all in stock now. Tap one to see it.</p></div><div class="xm-row"></div></div>');
+    var sec = el('section', 'sec xm-gifts', '<div class="wrap"><div class="sec-head"><h2 class="display">The gift <em>edit</em></h2><p>Our Christmas gift, plus three easy yeses in stock now.</p></div><button type="button" class="xm-feature" data-id="swag-baby-tee"><span class="rib" aria-hidden="true"></span><img alt="" src="img/products/swag-front.webp" loading="lazy" decoding="async"><span class="tx"><span class="tg">The Christmas gift</span><span class="nm">Swag Baby Tee</span><span class="ds">#SWAG in leopard print, the red CERTIFIED stamp and the Nigerian flag on the front. Butterflies over "Be your Best Different" on the back.</span><span class="pr"></span><span class="go">See it</span></span></button><div class="xm-row"></div></div>');
     sec.id = 'gift-edit'; sec.setAttribute('aria-label', 'The gift edit');
-    var row = sec.querySelector('.xm-row');
+    var row = sec.querySelector('.xm-row'), feat = sec.querySelector('.xm-feature');
+    feat.addEventListener('click', function () { var y = Y(), p = y && y.products.filter(function (x) { return x.id === 'swag-baby-tee'; })[0]; if (p) y.openProduct(p, {}); });
     GIFTS.forEach(function (g) {
       var b = el('button', 'xm-tile'); b.type = 'button';
       b.innerHTML = '<span class="rib" aria-hidden="true"></span><img alt="" loading="lazy" decoding="async"><span class="nm"></span><span class="pr"></span><span class="tg"></span>';
@@ -55,6 +56,11 @@
     drop.parentNode.insertBefore(sec, drop);
     var fill = function () {
       var y = Y(); if (!y) return;
+      var sp = y.products.filter(function (x) { return x.id === 'swag-baby-tee'; })[0];
+      if (!sp) feat.hidden = true;
+      else { var w = ''; try { w = y.niceDate(y.deliveryWindow().pre); } catch (e) {}
+        feat.querySelector('.pr').textContent = '₦' + (sp.price || 0).toLocaleString('en-NG') + ' · pre-order' + (w ? ' · lands around ' + w : '');
+        feat.setAttribute('aria-label', sp.name + ', ' + feat.querySelector('.pr').textContent); }
       [].forEach.call(row.children, function (b) {
         var p = y.products.filter(function (x) { return x.id === b.dataset.id; })[0]; if (!p) { b.hidden = true; return; }
         var g = GIFTS.filter(function (x) { return x.id === p.id; })[0];
