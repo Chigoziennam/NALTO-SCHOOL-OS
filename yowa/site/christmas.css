@@ -29,6 +29,7 @@ html.xmas:not([data-theme="light"]) .pv-media.cut .pv-slide img{filter:drop-shad
 @keyframes xmSw{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 .xm-canopy svg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 .xm-gifts{position:relative}
+.xm-garland-strip{height:clamp(70px,9vw,96px);margin-top:12px}
 .xm-garland{position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:1}
 .xm-gifts .wrap{position:relative;z-index:2;padding-top:clamp(30px,5vw,50px)}
 @media (prefers-reduced-motion:reduce){.xm-canopy .sw,.xm-canopy .tw,.xm-garland .tw{animation:none}}
