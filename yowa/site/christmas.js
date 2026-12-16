@@ -88,18 +88,12 @@
     draw(); var rg; addEventListener('resize', function () { clearTimeout(rg); rg = setTimeout(draw, 200); });
   };
 
-  /* 02 ── the Christmas gift: the Swag Baby Tee under the garland, nothing else */
+  /* 02 ── the garland, on its own strip above the shop */
   var drop = doc.getElementById('drop');
   if (drop) {
-    var sec = el('section', 'sec xm-gifts', '<div class="wrap"><button type="button" class="xm-feature" data-id="swag-baby-tee"><span class="rib" aria-hidden="true"></span><img alt="" src="img/products/swag-front.webp" loading="lazy" decoding="async"><span class="tx"><span class="tg">The Christmas gift</span><span class="nm">Swag Baby Tee</span><span class="ds">#SWAG in leopard print, the red CERTIFIED stamp and the Nigerian flag on the front. Butterflies over "Be your Best Different" on the back.</span><span class="pr"></span></span></button></div>');
-    sec.id = 'gift-edit'; sec.setAttribute('aria-label', 'The Christmas gift');
-    var feat = sec.querySelector('.xm-feature');
-    feat.addEventListener('click', function () { var y = Y(), p = y && y.products.filter(function (x) { return x.id === 'swag-baby-tee'; })[0]; if (p) y.openProduct(p, {}); });
+    var sec = el('div', 'xm-gifts xm-garland-strip'); sec.setAttribute('aria-hidden', 'true');
     drop.parentNode.insertBefore(sec, drop);
     garland(sec, 11);
-    var y0 = Y(), sp = y0 && y0.products.filter(function (x) { return x.id === 'swag-baby-tee'; })[0];
-    if (!sp) sec.hidden = true;
-    else { feat.querySelector('.pr').textContent = '₦' + (sp.price || 0).toLocaleString('en-NG'); feat.setAttribute('aria-label', sp.name + ', ' + feat.querySelector('.pr').textContent); }
   }
 
   /* 03 ── string lights */
