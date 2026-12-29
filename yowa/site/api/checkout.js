@@ -5,7 +5,7 @@
 // Keep PRICES in step with the catalogue in index.html.
 
 const PRICES = {
-  'camp-cap': 26000, 'beanie': 16000,
+  'camp-cap': 26000, 'beanie': 18000,
   'liberty-raglan': 40000, 'ringer-tee': 22000, 'swag-baby-tee': 18600, 'cap-042': 45000
 };
 const NAMES = {
