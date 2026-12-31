@@ -5,11 +5,11 @@
 // Keep PRICES in step with the catalogue in index.html.
 
 const PRICES = {
-  'camp-cap': 26000, 'beanie': 18000,
+  'camp-cap': 26000, 'beanie': 18000, 'spray-beanie': 18000,
   'liberty-raglan': 40000, 'ringer-tee': 22000, 'swag-baby-tee': 18600, 'cap-042': 45000
 };
 const NAMES = {
-  'camp-cap': 'Camp Cap', 'beanie': 'Beanie',
+  'camp-cap': 'Camp Cap', 'beanie': 'Signature Beanie', 'spray-beanie': 'Spray Beanie',
   'liberty-raglan': 'Liberty Raglan', 'ringer-tee': 'Ringer Tee', 'swag-baby-tee': 'Swag Baby Tee', 'cap-042': '042 Cap'
 };
 // Delivery tiers: Nsukka ₦3,000 · Other Enugu ₦5,000 · Other states ₦8,500.
