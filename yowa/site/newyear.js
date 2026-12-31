@@ -5,7 +5,7 @@
    do nothing without this file. Everything is drawn here; there are no images. */
 (function () {
   'use strict';
-  var CFG = { on: '2026-12-31T00:00:00+01:00', until: '2027-01-05T23:59:59+01:00', year: '2027' };
+  var CFG = { on: '2026-12-31T00:00:00+01:00', until: '2027-01-04T00:00:00+01:00', year: '2027' };
   var q = ''; try { q = new URLSearchParams(location.search).get('newyear') || ''; } catch (e) {}
   var live = Date.now() >= Date.parse(CFG.on) && Date.now() < Date.parse(CFG.until);
   if (q === 'off') live = false; else if (q === 'on') live = true;
