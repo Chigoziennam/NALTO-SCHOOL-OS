@@ -1177,7 +1177,7 @@ select.co-input option{background:#140E26;color:#fff}
 .paid-card.bad .paid-tick{background:rgba(226,58,46,.13);border-color:var(--red);box-shadow:0 0 40px rgba(226,58,46,.3)}
 .paid-card.bad .paid-tick svg{color:var(--red)}
 </style>
-<link rel="stylesheet" href="christmas.css"><!-- CHRISTMAS: delete this line, the script line near the end, and the two files after 5 Jan -->
+<link rel="stylesheet" href="newyear.css"><!-- NEW YEAR: delete this line, the script line near the end, and the two files after 5 Jan -->
 </head>
 <body>
 <canvas id="swirl" aria-hidden="true"></canvas>
@@ -2278,7 +2278,7 @@ const LIBRARY = [
     toggleFields();
     paintNotes();
 
-    if (window.xmasGift) window.xmasGift.mount(form, coData);   // Christmas gift note; absent after the season
+    if (window.giftNote) window.giftNote.mount(form, coData);   // gift note; absent after the season
     coBody.appendChild(form);
 
     const actions = document.createElement('div'); actions.className = 'co-actions';
@@ -2315,7 +2315,7 @@ const LIBRARY = [
         try { firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' }); firstBad.focus(); } catch(_) {}
         return;
       }
-      if (window.xmasGift) { const g = window.xmasGift.read(); if (g) data.gift = g; }
+      if (window.giftNote) { const g = window.giftNote.read(); if (g) data.gift = g; }
       coData = data;
       store.set('yowa-ship', Object.assign({}, coData, { gift: undefined }));   // a gift note belongs to one order, never the next
       goCheckoutPage(1);
@@ -2341,7 +2341,7 @@ const LIBRARY = [
     recap.appendChild(edit);
     form.appendChild(recap);
 
-    if (window.xmasGift && coData.gift) form.appendChild(window.xmasGift.recap(coData.gift));
+    if (window.giftNote && coData.gift) form.appendChild(window.giftNote.recap(coData.gift));
     form.appendChild(buildWhenItArrives());
 
     const pre = buildPreReceipt(); if (pre) form.appendChild(pre);
@@ -2701,7 +2701,7 @@ const LIBRARY = [
     $$('.nav a, #menu a.go').forEach(a => { if (a.getAttribute('href') === h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   }), { rootMargin: '-45% 0px -50% 0px' });
   $$('main > section[id]').forEach(el => spy.observe(el));
-  // What the Christmas module (christmas.js) reads. Nothing else uses it.
+  // For seasonal modules (newyear.js and the like) and tests.
   window.YOWA = { products: PRODUCTS, openProduct: openProduct, isPreorder: isPreorder, niceDate: niceDate, deliveryWindow: deliveryWindow };
 })();
 
@@ -2858,6 +2858,6 @@ const LIBRARY = [
   else { band(); }
 })();
 </script>
-<script src="christmas.js" defer></script><!-- CHRISTMAS: see the note in the head -->
+<script src="newyear.js" defer></script><!-- NEW YEAR: see the note in the head -->
 </body>
 </html>
