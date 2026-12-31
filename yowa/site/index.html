@@ -2702,9 +2702,9 @@ const LIBRARY = [
     if (/about|brand|story|different/.test(q)) return "YOWA is a clothing brand about being weird, being different, easy to spot in a group, and being YOU. Be You Be Different 💜⚔️🐉";
     if (/code|password|early|access/.test(q)) return "The code goes to the list first. Join with your email in the Get the code section and it lands in your inbox before the shop opens.";
     if (/when|date|drop|time/.test(q)) return CONFIG.DROP_AT ? 'The drop opens ' + new Date(CONFIG.DROP_AT).toLocaleString() + '. The list gets the code first.' : "The date drops soon. Join the list and you'll hear first.";
-    if (/size|fit|small|large/.test(q)) return 'Raglans and tees come in M to XXL with a relaxed fit. Caps and beanies are one size. Tell me your height and usual size and I will suggest one.';
+    if (/size|fit|small|large/.test(q)) return 'Raglans and the Ringer Tee come in M, L and XL with a relaxed fit; XXL is sold out. The Swag Baby Tee comes in S, M, L and XL. Caps and beanies are one size. Tell me your height and usual size and I will suggest one.';
     if (/price|cost|how much|₦|naira/.test(q)) return 'Raglan ₦40,000, Ringer Tee ₦22,000, Swag Baby Tee ₦18,600, 042 Cap ₦45,000, Camp Cap ₦26,000, Signature Beanie ₦18,000, Spray Beanie ₦18,000.';
-    if (/order|deliver|ship|track/.test(q)) return 'Once orders open you can track yours with your order number and email. For anything urgent a person will reply on WhatsApp.';
+    if (/order|deliver|ship|track/.test(q)) return 'Add to cart and check out here by card, transfer or USSD. Delivery is ₦3,000 in Nsukka, ₦5,000 in the rest of Enugu and ₦8,500 to other states. For help with an order, message @yowa_bybd on Instagram.';
     return "Good question. A person from YOWA can help with that on Instagram @yowa_bybd while I learn more.";
   }
   async function ask(q) {
