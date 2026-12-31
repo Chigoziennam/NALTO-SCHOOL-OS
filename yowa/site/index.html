@@ -5,7 +5,7 @@
 <script>try{if(localStorage.getItem("yowa-theme")==="\"light\"")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>YOWA by BD — Nigerian Streetwear, Handmade in Enugu</title>
-<meta name="description" content="Handmade Nigerian streetwear from Enugu. The Liberty Raglan, the Ringer Tee, the Swag Baby Tee, the 042 cap, the camp cap and the beanie. Limited runs, card or transfer, delivered nationwide.">
+<meta name="description" content="Handmade Nigerian streetwear from Enugu. The Liberty Raglan, the Ringer Tee, the Swag Baby Tee, the 042 cap, the camp cap and the beanies. Limited runs, card or transfer, delivered nationwide.">
 <link rel="canonical" href="https://yowabybd.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YOWA by BD">
@@ -97,7 +97,7 @@
       "@type": "ItemList",
       "@id": "https://yowabybd.vercel.app/#catalogue",
       "name": "The YOWA shop",
-      "numberOfItems": 6,
+      "numberOfItems": 7,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -124,19 +124,26 @@
           "@type": "ListItem",
           "position": 4,
           "item": {
-            "@id": "https://yowabybd.vercel.app/#product-swag-baby-tee"
+            "@id": "https://yowabybd.vercel.app/#product-spray-beanie"
           }
         },
         {
           "@type": "ListItem",
           "position": 5,
           "item": {
-            "@id": "https://yowabybd.vercel.app/#product-liberty-raglan"
+            "@id": "https://yowabybd.vercel.app/#product-swag-baby-tee"
           }
         },
         {
           "@type": "ListItem",
           "position": 6,
+          "item": {
+            "@id": "https://yowabybd.vercel.app/#product-liberty-raglan"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
           "item": {
             "@id": "https://yowabybd.vercel.app/#product-ringer-tee"
           }
@@ -148,7 +155,7 @@
       "@id": "https://yowabybd.vercel.app/#product-camp-cap",
       "name": "YOWA Camp Cap",
       "sku": "camp-cap",
-      "description": "Five-panel camp cap with the YOWA monogram stitched on the front and the signature across the back. Brass eyelets, webbing strap, one size. Four colourways: khaki, black and white check, red plaid and pink.",
+      "description": "Five-panel camp cap with the YOWA monogram stitched on the front and the signature across the back. Brass eyelets, webbing strap, one size. Ten colourways, all in stock: khaki, black and white check, red plaid, pink, yellow plaid, camo, acid wash, denim, red and blue plaid, green plaid.",
       "image": "https://yowabybd.vercel.app/img/products/camp-khaki-front.webp",
       "brand": {
         "@id": "https://yowabybd.vercel.app/#brand"
@@ -159,7 +166,7 @@
         "url": "https://yowabybd.vercel.app/",
         "price": 26000,
         "priceCurrency": "NGN",
-        "availability": "https://schema.org/PreOrder",
+        "availability": "https://schema.org/InStock",
         "itemCondition": "https://schema.org/NewCondition",
         "seller": {
           "@id": "https://yowabybd.vercel.app/#brand"
@@ -169,10 +176,33 @@
     {
       "@type": "Product",
       "@id": "https://yowabybd.vercel.app/#product-beanie",
-      "name": "YOWA Beanie",
+      "name": "YOWA Signature Beanie",
       "sku": "beanie",
-      "description": "Ribbed beanie with the YOWA signature sprayed across a green brush stroke and the horse running out of it. Every colour in stock. One size.",
+      "description": "Ribbed beanie with the YOWA signature sprayed across a green brush stroke and the horse running out of it. In stock in black, pink and grey. One size.",
       "image": "https://yowabybd.vercel.app/img/products/beanie-pink.webp",
+      "brand": {
+        "@id": "https://yowabybd.vercel.app/#brand"
+      },
+      "category": "Apparel & Accessories > Clothing",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://yowabybd.vercel.app/",
+        "price": 18000,
+        "priceCurrency": "NGN",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": {
+          "@id": "https://yowabybd.vercel.app/#brand"
+        }
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://yowabybd.vercel.app/#product-spray-beanie",
+      "name": "YOWA Spray Beanie",
+      "sku": "spray-beanie",
+      "description": "Ribbed beanie with the YOWA signature sprayed large and wrapped right round it. In stock in leopard, navy, brown, black contour and purple camo. One size.",
+      "image": "https://yowabybd.vercel.app/img/products/beanie-leopard.webp",
       "brand": {
         "@id": "https://yowabybd.vercel.app/#brand"
       },
@@ -1408,6 +1438,8 @@ const ragLooks = C => { const c = C.toLowerCase(); return beadLooks(C, [IMG + 'r
 // every 042 cap comes with beads, in four colours; the photos are named cap-<colour>-<bead colour>, the black cap's front and side cap-black-front-... and cap-black-side-...
 const BEAD_COLOURS = { name: 'Bead colour', values: [{ v: 'White', sw: '#F4F1EA' }, { v: 'Red', sw: '#D3202B' }, { v: 'Purple', sw: '#8A3FE0' }, { v: 'Black', sw: '#121212' }] };
 const capLooks = (C, slug) => BEAD_COLOURS.values.map(b => { const k = b.v.toLowerCase(); return { when: { Colour: C, 'Bead colour': b.v }, images: slug === 'black' ? [IMG + 'cap-black-front-' + k + '.webp', IMG + 'cap-black-side-' + k + '.webp'].concat(k === 'red' ? [IMG + 'cap-black-rear-red.webp', IMG + 'cap-black-rear-red-2.webp'] : []) : [IMG + 'cap-' + slug + '-' + k + '.webp'] }; });   // the rear view is a real photo, so only the red beads have one for now
+// Every camp cap shows the same four slides in the same order, front always first.
+const campLooks = (C, slug) => [{ when: { Colour: C }, images: ['front', 'side', 'back', 'inside'].map(v => IMG + 'camp-' + slug + '-' + v + '.webp') }];
 const PRODUCTS = [
   // In stock now, so it leads; the made-to-order pieces follow.
   { id: 'cap-042', name: '042 Cap', cat: 'caps', cut: true, price: 45000, art: 'cap', sizes: ['One size'],
@@ -1415,10 +1447,7 @@ const PRODUCTS = [
     soldOutWhen: [{ Colour: 'Black' }, { Colour: 'Navy' }],   // black and navy are gone; green and green & yellow are not
     looks: [].concat(capLooks('Black', 'black'), capLooks('Green', 'green'), capLooks('Navy', 'navy'), capLooks('Green & Yellow', 'green-yellow')),
     desc: 'The 042 patch cap: 042, the YOWA wordmark, the heart, the flame and the signature down the side. In stock in green and in green and yellow; black and navy are sold out. Pick the beads in white, red, purple or black. One size.' },
-  // The camp cap comes in four, and every colourway is its own set of photos, so
-  // the looks below are keyed on Colour alone — same idea as the raglan, fewer
-  // moving parts. Where a colourway has no front shot yet, its first photo is
-  // whatever best shows the piece; front goes first the moment one arrives.
+  // Ten colourways, each with the same four photos: see campLooks.
   { id: 'camp-cap', name: 'Camp Cap', cat: 'caps', isNew: true, cut: true, price: 26000, art: 'cap', sizes: ['One size'],
     opts: [{ name: 'Colour', values: [
       { v: 'Khaki', sw: '#B9A574' }, { v: 'Check', sw: CHECK }, { v: 'Red Plaid', sw: '#D0271D' },
@@ -1426,29 +1455,25 @@ const PRODUCTS = [
       { v: 'Camo', sw: 'conic-gradient(#C9B49B 0 30%,#A88AA0 0 55%,#B5BF9C 0 80%,#C9B49B 0)' }, { v: 'Acid Wash', sw: 'linear-gradient(135deg,#E9EEF0 0 40%,#9FC0DC 40% 70%,#E9EEF0 70%)' },
       { v: 'Denim', sw: '#3F6EA6' }, { v: 'Red & Blue Plaid', sw: 'linear-gradient(135deg,#C8222B 0 55%,#2E4A86 55% 72%,#C8222B 72%)' },
       { v: 'Green Plaid', sw: 'linear-gradient(135deg,#A3B394 0 55%,#4A4555 55% 68%,#E0A04A 68% 74%,#A3B394 74%)' }] }],
-    looks: [
-      { when: { Colour: 'Khaki' },       images: [IMG + 'camp-khaki-front.webp', IMG + 'camp-khaki-back.webp', IMG + 'camp-khaki-side.webp', IMG + 'camp-khaki-inside.webp'] },
-      { when: { Colour: 'Check' },       images: [IMG + 'camp-check-front.webp', IMG + 'camp-check-back.webp', IMG + 'camp-check-side.webp', IMG + 'camp-check-inside.webp'] },
-      { when: { Colour: 'Red Plaid' },   images: [IMG + 'camp-red-front.webp', IMG + 'camp-red-back.webp', IMG + 'camp-red-side.webp', IMG + 'camp-red-inside.webp'] },
-      { when: { Colour: 'Pink' },        images: [IMG + 'camp-pink-front.webp', IMG + 'camp-pink-back.webp', IMG + 'camp-pink-side.webp', IMG + 'camp-pink-inside.webp'] },
-      { when: { Colour: 'Yellow Plaid' }, images: [IMG + 'camp-yellow-front.webp', IMG + 'camp-yellow-back.webp', IMG + 'camp-yellow-side.webp'] },
-      { when: { Colour: 'Camo' },        images: [IMG + 'camp-camo-front.webp', IMG + 'camp-camo-back.webp', IMG + 'camp-camo-side.webp'] },
-      { when: { Colour: 'Acid Wash' },   images: [IMG + 'camp-acid-front.webp', IMG + 'camp-acid-side.webp', IMG + 'camp-acid-inside.webp'] },
-      { when: { Colour: 'Denim' },       images: [IMG + 'camp-denim-back.webp', IMG + 'camp-denim-side.webp', IMG + 'camp-denim-inside.webp'] },   // no front photo yet
-      { when: { Colour: 'Red & Blue Plaid' }, images: [IMG + 'camp-redblue-front.webp', IMG + 'camp-redblue-back.webp', IMG + 'camp-redblue-side.webp', IMG + 'camp-redblue-inside.webp'] },
-      { when: { Colour: 'Green Plaid' }, images: [IMG + 'camp-green-front.webp', IMG + 'camp-green-side.webp', IMG + 'camp-green-inside.webp'] }],   // no back photo yet
+    looks: [].concat(campLooks('Khaki', 'khaki'), campLooks('Check', 'check'), campLooks('Red Plaid', 'red'), campLooks('Pink', 'pink'), campLooks('Yellow Plaid', 'yellow'), campLooks('Camo', 'camo'), campLooks('Acid Wash', 'acid'), campLooks('Denim', 'denim'), campLooks('Red & Blue Plaid', 'redblue'), campLooks('Green Plaid', 'green')),
     desc: 'Five-panel camp cap with the YOWA monogram stitched on the front, the signature across the back, and the heart, swords and dragon under the brim. Brass eyelets, webbing strap, one size. Ten colourways, all in stock.' },
-  { id: 'beanie', name: 'Beanie', cat: 'caps', isNew: true, cut: true, price: 18000, art: 'beanie', sizes: ['One size'],
-    opts: [{ name: 'Colour', values: [{ v: 'Black', sw: '#121212' }, { v: 'Pink', sw: '#F08CB4' }, { v: 'Grey', sw: '#ECECEF' }, { v: 'Leopard', sw: 'radial-gradient(circle at 30% 30%,#2A1A12 0 18%,transparent 19%),radial-gradient(circle at 70% 65%,#2A1A12 0 16%,transparent 17%),#A8743F' }, { v: 'Navy', sw: '#2B2F3D' }, { v: 'Brown', sw: '#5A3530' }, { v: 'Black Contour', sw: 'repeating-radial-gradient(circle at 30% 40%,#151318 0 3px,#8E2FC9 3px 4px,#151318 4px 7px)' }] }],
+  { id: 'beanie', name: 'Signature Beanie', cat: 'caps', isNew: true, cut: true, price: 18000, art: 'beanie', sizes: ['One size'],
+    opts: [{ name: 'Colour', values: [{ v: 'Black', sw: '#121212' }, { v: 'Pink', sw: '#F08CB4' }, { v: 'Grey', sw: '#ECECEF' }] }],
     looks: [
       { when: { Colour: 'Black' }, images: [IMG + 'beanie-black.webp'] },
-      { when: { Colour: 'Pink' },  images: [IMG + 'beanie-pink.webp'] },
-      { when: { Colour: 'Grey' },  images: [IMG + 'beanie-white.webp'] },
-      { when: { Colour: 'Leopard' }, images: [IMG + 'beanie-leopard.webp'] },
-      { when: { Colour: 'Navy' },  images: [IMG + 'beanie-navy.webp'] },
-      { when: { Colour: 'Brown' }, images: [IMG + 'beanie-brown.webp'] },
-      { when: { Colour: 'Black Contour' }, images: [IMG + 'beanie-contour.webp'] }],
-    desc: 'Ribbed beanie with the YOWA signature sprayed across a green brush stroke and the horse running out of it. Every colour is in stock now: black, pink, grey, leopard, navy, brown and black contour. The leopard, navy, brown and black contour (purple contour lines) carry the YOWA monogram sprayed large on the side. One size.' },
+      { when: { Colour: 'Pink' }, images: [IMG + 'beanie-pink.webp'] },
+      { when: { Colour: 'Grey' }, images: [IMG + 'beanie-white.webp'] }],
+    desc: 'Ribbed beanie with the YOWA signature sprayed across a green brush stroke and the horse running out of it. In stock in black, pink and grey. One size.' },
+  { id: 'spray-beanie', name: 'Spray Beanie', cat: 'caps', isNew: true, cut: true, price: 18000, art: 'beanie', sizes: ['One size'],
+    opts: [{ name: 'Colour', values: [{ v: 'Leopard', sw: 'radial-gradient(circle at 30% 30%,#2A1A12 0 18%,transparent 19%),radial-gradient(circle at 70% 65%,#2A1A12 0 16%,transparent 17%),#A8743F' }, { v: 'Navy', sw: '#2B2F3D' }, { v: 'Brown', sw: '#5A3530' }, { v: 'Black Contour', sw: 'repeating-radial-gradient(circle at 30% 40%,#151318 0 3px,#8E2FC9 3px 4px,#151318 4px 7px)' }, { v: 'Purple Camo', sw: 'conic-gradient(#A63DA6 0 34%,#33452A 0 67%,#1B1620 0)' }] }],
+    // two sides: the Y, then the rest of the signature round the back
+    looks: [
+      { when: { Colour: 'Leopard' }, images: [IMG + 'beanie-leopard.webp', IMG + 'beanie-leopard-2.webp'] },
+      { when: { Colour: 'Navy' }, images: [IMG + 'beanie-navy.webp'] },   // second side still to come
+      { when: { Colour: 'Brown' }, images: [IMG + 'beanie-brown.webp', IMG + 'beanie-brown-2.webp'] },
+      { when: { Colour: 'Black Contour' }, images: [IMG + 'beanie-contour.webp'] },   // second side still to come
+      { when: { Colour: 'Purple Camo' }, images: [IMG + 'beanie-camo.webp', IMG + 'beanie-camo-2.webp'] }],
+    desc: 'Ribbed beanie with the YOWA signature sprayed large and wrapped right round it, the Y on one side and the rest on the other. In stock in leopard, navy, brown, black contour and purple camo. One size.' },
   { id: 'swag-baby-tee', name: 'Swag Baby Tee', colour: 'Black', cat: 'tops', isNew: true, cut: true, preorder: true, price: 18600, art: 'raglan', sizes: ['S', 'M', 'L', 'XL'],
     images: [IMG + 'swag-front.webp', IMG + 'swag-back.webp'],
     desc: 'Fitted black baby tee with #SWAG in leopard print across the chest, a red CERTIFIED stamp and the Nigerian flag at the hem. On the back: heart, cross and S at the neck, and butterflies over "Be your Best Different". Made to order.' },
@@ -2051,7 +2076,8 @@ const LIBRARY = [
 
   /* ── Bag ── */
   // a saved cart only keeps pieces and sizes the shop still has
-  let bag = store.get('yowa-bag', []).filter(i => { const p = PRODUCTS.find(x => x.id === i.id); return p && p.sizes.indexOf(i.size) >= 0 && i.qty > 0; });
+  const SPRAY = ['Leopard', 'Navy', 'Brown', 'Black Contour'];   // sold as plain 'beanie' before the two styles were split
+  let bag = store.get('yowa-bag', []).map(i => i && i.id === 'beanie' && i.opts && SPRAY.indexOf(i.opts.Colour) >= 0 ? Object.assign({}, i, { id: 'spray-beanie' }) : i).filter(i => { const p = PRODUCTS.find(x => x.id === i.id); return p && p.sizes.indexOf(i.size) >= 0 && i.qty > 0; });
   const NG_STATES = ['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT (Abuja)','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'];
   const ENUGU_LGAS = ['Aninri','Awgu','Enugu East','Enugu North','Enugu South','Ezeagu','Igbo-Etiti','Igbo-Eze North','Igbo-Eze South','Isi-Uzo','Nkanu East','Nkanu West','Nsukka','Oji River','Udenu','Udi','Uzo-Uwani'];
   // Where you collect it, when you'd rather not pay to have it brought.
@@ -2676,8 +2702,8 @@ const LIBRARY = [
     if (/about|brand|story|different/.test(q)) return "YOWA is a clothing brand about being weird, being different, easy to spot in a group, and being YOU. Be You Be Different 💜⚔️🐉";
     if (/code|password|early|access/.test(q)) return "The code goes to the list first. Join with your email in the Get the code section and it lands in your inbox before the shop opens.";
     if (/when|date|drop|time/.test(q)) return CONFIG.DROP_AT ? 'The drop opens ' + new Date(CONFIG.DROP_AT).toLocaleString() + '. The list gets the code first.' : "The date drops soon. Join the list and you'll hear first.";
-    if (/size|fit|small|large/.test(q)) return 'Raglans and tees come in M to XXL with a relaxed fit. Caps and the beanie are one size. Tell me your height and usual size and I will suggest one.';
-    if (/price|cost|how much|₦|naira/.test(q)) return 'Raglan ₦40,000, Ringer Tee ₦22,000, Swag Baby Tee ₦18,600, 042 Cap ₦45,000, Camp Cap ₦26,000, Beanie ₦18,000.';
+    if (/size|fit|small|large/.test(q)) return 'Raglans and tees come in M to XXL with a relaxed fit. Caps and beanies are one size. Tell me your height and usual size and I will suggest one.';
+    if (/price|cost|how much|₦|naira/.test(q)) return 'Raglan ₦40,000, Ringer Tee ₦22,000, Swag Baby Tee ₦18,600, 042 Cap ₦45,000, Camp Cap ₦26,000, Signature Beanie ₦18,000, Spray Beanie ₦18,000.';
     if (/order|deliver|ship|track/.test(q)) return 'Once orders open you can track yours with your order number and email. For anything urgent a person will reply on WhatsApp.';
     return "Good question. A person from YOWA can help with that on Instagram @yowa_bybd while I learn more.";
   }
